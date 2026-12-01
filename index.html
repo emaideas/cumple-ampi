@@ -226,7 +226,7 @@ const play = () => {
   setTimeout(() => $("vidt").classList.add("on"), 1500);
 };
 $("yes").onclick = play; $("bit").onclick = play;
-const m = new Audio("media/musica.mp3"); m.loop = true; m.preload = "auto";
+const m = new Audio("musica.mp3"); m.loop = true; m.preload = "auto";
 $("mute").onclick = () => { v.muted = !v.muted; $("mute").textContent = v.muted ? "🔇" : "🔊"; };
 $("mute2").onclick = () => { if (m.paused) { m.muted = false; m.play().catch(() => {}); } else m.muted = !m.muted; $("mute2").textContent = m.muted ? "🔇" : "🔊"; };
 $("go").onclick = () => { v.pause(); m.currentTime = 0; m.muted = false; m.play().catch(() => {}); $("mute2").hidden = false; $("mute2").textContent = "🔊"; $("cover").classList.add("gone"); document.body.classList.remove("locked"); scrollTo(0, 0); burst(); };
