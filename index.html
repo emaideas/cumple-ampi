@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡Ampi cumple 8!</title>
+<meta name="description" content="Sábado 12 de diciembre · 16 a 19 h · Palestina 884, Rosario">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¡Ampi cumple 8! 🎂">
+<meta property="og:description" content="Sábado 12 de diciembre · 16 a 19 h · Palestina 884, Rosario">
+<meta property="og:image" content="https://emaideas.github.io/cumple-ampi/media/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://emaideas.github.io/cumple-ampi/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre, tierna, de tira cómica de diario.
+   IDEA: una invitación de papel que se abre, con viñetas de historieta.
+   PICTURE: las imágenes 9:16 del anfitrión ocupan la pantalla como historias.
+   COLOUR and TYPE: papel blanco, tinta negra, rojo vivo de acento, amarillo de apoyo; Gochi Hand + Nunito.
+   LAYOUT: una columna tipo celular, sobre → portada → datos → galería deslizable. */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#14130f);--paper:light-dark(#ffffff,#1f1d18);--ink:light-dark(#141414,#f4f1e8);--soft:light-dark(#5a5650,#b9b3a6);--red:#e2312b;--yel:#ffd43b;--line:light-dark(#141414,#f4f1e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(light-dark(#0000000d,#ffffff0d) 1.2px,transparent 1.3px);background-size:14px 14px}
+.wrap{max-width:460px;margin:0 auto;padding:0 16px 48px}
+h1,h2,.hand{font-family:"Gochi Hand",cursive;font-weight:400;line-height:1.05;margin:0}
+/* entrada */
+#cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#f7892b;transition:opacity .6s,visibility .6s}
+#cover.gone{opacity:0;visibility:hidden}
+.ask{text-align:center;padding:24px;max-width:420px}
+.q{font-size:clamp(44px,13vw,64px);color:#141414;text-wrap:balance}
+.zzz{font-size:34px;color:#fff;letter-spacing:.2em;animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(-4deg)}}
+.choices{display:grid;gap:12px;margin-top:28px}
+.btn.big{min-height:58px;font-size:19px;width:100%;cursor:pointer}
+.btn.alt{background:#fff}
+.vid{position:absolute;inset:0;background:#141414;overflow:hidden}
+.vid[hidden]{display:none}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#141414}
+body.locked{overflow:hidden}
+.vid-t{position:absolute;left:16px;right:16px;bottom:max(24px,env(safe-area-inset-bottom));max-width:420px;margin:0 auto;text-align:center;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s;pointer-events:none}
+.vid-t.on{opacity:1;transform:none;pointer-events:auto}
+.vid-t p{font-size:32px;line-height:1.1;color:#fff;margin:0 0 14px;text-shadow:0 3px 0 #141414,0 0 12px #000a}
+.mute{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:3px solid #141414;background:var(--yel);font-size:20px;cursor:pointer}
+/* viñetas */
+.panel{background:var(--paper);border:3px solid var(--line);border-radius:10px;box-shadow:6px 6px 0 var(--line);margin-top:24px;overflow:hidden}
+.slot{aspect-ratio:9/16;width:100%;position:relative;background:repeating-linear-gradient(45deg,light-dark(#fff4c2,#2b2718) 0 16px,light-dark(#fff9df,#25221a) 16px 32px);display:grid;place-items:center;text-align:center;color:var(--soft)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .ph{font:24px "Gochi Hand";padding:20px}
+.slot .ph small{display:block;font:14px Nunito;margin-top:4px}
+.hero-t{position:absolute;left:12px;right:12px;top:12px;background:var(--paper);border:3px solid var(--line);border-radius:22px;padding:14px 16px;text-align:center}
+.hero-t h1{font-size:clamp(34px,10vw,48px);text-wrap:balance}
+.hero-t p{margin:4px 0 0;color:var(--soft);font-size:16px}
+.info{padding:22px 20px}
+.info h2{font-size:36px;margin-bottom:12px}
+.row{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:2px dashed light-dark(#14141433,#f4f1e833)}
+.row:first-of-type{border-top:0}
+.ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--yel);border:2.5px solid #141414;display:grid;place-items:center}
+.ic svg{width:22px;height:22px}
+.row b{display:block;font-size:19px}
+.row span{color:var(--soft);font-size:16px;white-space:nowrap}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 12px;border:3px solid #141414;border-radius:12px;font:800 16px Nunito;text-decoration:none;color:#141414;background:var(--yel);box-shadow:3px 3px 0 #141414;transition:transform .1s}
+.btn.red{background:var(--red);color:#fff}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn:focus-visible,.nav button:focus-visible,.env:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;padding:18px 20px 22px;background:var(--red);color:#fff;border-top:3px solid var(--line)}
+.count div b{display:block;font:44px/1 "Gochi Hand"}
+.count div span{font-size:13px}
+.count p{grid-column:1/-1;margin:0 0 6px;font:22px "Gochi Hand"}
+.gal-h{display:flex;justify-content:space-between;align-items:center;margin:34px 0 0}
+.gal-h h2{font-size:34px}
+.nav{display:flex;gap:8px}
+.nav button{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);background:var(--paper);color:var(--ink);font:800 20px Nunito;cursor:pointer}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 14px;margin:8px -6px 0;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal .panel{flex:0 0 82%;scroll-snap-align:center;margin-top:10px}
+.end{text-align:center;margin-top:36px}
+.end h2{font-size:44px}
+.end p{color:var(--soft);margin:6px 0 0}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:reduce){#cover,.vid-t{transition:none}.zzz{animation:none}}
+</style>
+</head>
+<body class="locked">
+<div id="cover">
+  <div class="ask" id="ask">
+    <div class="zzz hand">z z z</div>
+    <h1 class="hand q">¿Estabas aburrido?</h1>
+    <div class="choices">
+      <button class="btn big" id="yes">Sí 😴</button>
+      <button class="btn big alt" id="bit">Un poquito…</button>
+    </div>
+  </div>
+  <div class="vid" id="vid" hidden>
+    <video id="v" src="media/ampi.mp4" poster="media/poster.jpg" playsinline loop preload="auto"></video>
+    <div class="vid-t" id="vidt">
+      <p class="hand">¡Entonces vení al cumple de Ampi!</p>
+      <button class="btn big red" id="go">Ver invitación ✨</button>
+    </div>
+    <button class="mute" id="mute" aria-label="Silenciar">🔊</button>
+  </div>
+</div>
+<canvas id="conf"></canvas>
+
+<main class="wrap">
+  <section class="panel" aria-label="Portada">
+    <div class="slot" id="s0">
+      <div class="ph">Imagen de portada<small>9:16 · llega pronto</small></div>
+      <div class="hero-t">
+        <h1 id="title">¡Vení a mi cumple!</h1>
+        <p>Sábado 12 de diciembre · 16 a 19 h</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Datos del cumple">
+    <div class="info">
+      <h2>¿Cuándo y dónde?</h2>
+      <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <div><b>Sábado 12 de diciembre</b><span>2026</span></div></div>
+      <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><b>De 16 a 19 h</b><span>¡Llegá puntual!</span></div></div>
+      <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <div><b>Palestina 884</b><span>Rosario, Santa Fe</span></div></div>
+      <div class="btns">
+        <a class="btn red" id="maps" target="_blank" rel="noopener">📍 Cómo llegar</a>
+        <a class="btn" id="cal" target="_blank" rel="noopener">Agendar</a>
+      </div>
+    </div>
+    <div class="count" id="count" aria-live="polite">
+      <p>Faltan…</p>
+      <div><b id="cd">–</b><span>días</span></div>
+      <div><b id="ch">–</b><span>horas</span></div>
+      <div><b id="cm">–</b><span>min</span></div>
+      <div><b id="cs">–</b><span>seg</span></div>
+    </div>
+  </section>
+
+  <div class="gal-h">
+    <h2>Momentos</h2>
+    <div class="nav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
+  </div>
+  <div class="gal" id="gal"></div>
+
+  <section class="end">
+    <h2>¡Te esperamos!</h2>
+    <p>Traé muchas ganas de jugar y festejar.</p>
+  </section>
+</main>
+
+<script>
+{
+// --- Datos editables ---
+const NAME = "Ampi";
+const AGE = "8";
+const COVER = "media/portada.jpg";
+const GALLERY = ["media/salto.jpg","media/casita.jpg"];
+const START = new Date("2026-12-12T16:00:00-03:00");
+const ADDR = "Palestina 884, Rosario, Santa Fe, Argentina";
+
+const $ = id => document.getElementById(id);
+if (NAME) $("title").textContent = AGE ? `¡${NAME} cumple ${AGE}!` : `¡Cumple de ${NAME}!`;
+
+const setImg = (el, src) => { if (!src) return; const i = new Image(); i.alt = ""; i.src = src; el.querySelector(".ph")?.remove(); el.prepend(i); };
+setImg($("s0"), COVER);
+
+$("gal").innerHTML = GALLERY.map((_, k) =>
+  `<div class="panel"><div class="slot" id="g${k}"><div class="ph">Imagen ${k + 2}<small>9:16 · llega pronto</small></div></div></div>`).join("");
+GALLERY.forEach((src, k) => setImg($("g" + k), src));
+
+$("maps").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ADDR);
+const evTitle = NAME ? `Cumple de ${NAME}` : "Cumpleaños";
+$("cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(evTitle) +
+  "&dates=20261212T190000Z/20261212T220000Z&location=" + encodeURIComponent(ADDR);
+
+const pad = n => String(n).padStart(2, "0");
+const tick = () => {
+  let ms = START - Date.now();
+  if (ms <= 0) { $("count").innerHTML = '<p style="margin:0">¡Llegó el día! 🎉</p>'; clearInterval(timer); return; }
+  const s = Math.floor(ms / 1000);
+  $("cd").textContent = Math.floor(s / 86400);
+  $("ch").textContent = pad(Math.floor(s % 86400 / 3600));
+  $("cm").textContent = pad(Math.floor(s % 3600 / 60));
+  $("cs").textContent = pad(s % 60);
+};
+const timer = setInterval(tick, 1000); tick();
+
+const gal = $("gal");
+const step = d => gal.scrollBy({ left: d * gal.clientWidth * 0.85, behavior: "smooth" });
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+gal.tabIndex = 0;
+gal.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+// confeti
+const cv = $("conf"), cx = cv.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const burst = () => {
+  if (reduce) return;
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#e2312b", "#ffd43b", "#3aa0ff", "#141414", "#ffffff"];
+  const ps = Array.from({ length: 140 }, () => ({ x: cv.width / 2, y: cv.height * 0.45, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, r: Math.random() * 6 + 4, c: cols[Math.random() * 5 | 0], a: Math.random() * 6 }));
+  let f = 0;
+  const loop = () => {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += .2; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore(); });
+    if (++f < 150) requestAnimationFrame(loop); else cx.clearRect(0, 0, cv.width, cv.height);
+  };
+  loop();
+};
+
+const v = $("v");
+const play = () => {
+  $("ask").hidden = true; $("vid").hidden = false;
+  v.muted = false;
+  v.play().catch(() => { v.muted = true; $("mute").textContent = "🔇"; v.play().catch(() => {}); });
+  setTimeout(() => $("vidt").classList.add("on"), 1500);
+};
+$("yes").onclick = play; $("bit").onclick = play;
+$("mute").onclick = () => { v.muted = !v.muted; $("mute").textContent = v.muted ? "🔇" : "🔊"; };
+$("go").onclick = () => { v.pause(); $("cover").classList.add("gone"); document.body.classList.remove("locked"); scrollTo(0, 0); burst(); };
+}
+</script>
+</body>
+</html>
