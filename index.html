@@ -83,6 +83,8 @@ body.locked{overflow:hidden}
 .end{text-align:center;margin-top:36px}
 .end h2{font-size:44px}
 .end p{color:var(--soft);margin:6px 0 0}
+.mute.fixed{position:fixed;top:auto;bottom:18px;right:18px;z-index:25;box-shadow:3px 3px 0 #141414}
+.mute.fixed[hidden]{display:none}
 #conf{position:fixed;inset:0;pointer-events:none;z-index:30}
 @media (prefers-reduced-motion:reduce){#cover,.vid-t{transition:none}.zzz{animation:none}}
 </style>
@@ -107,6 +109,7 @@ body.locked{overflow:hidden}
   </div>
 </div>
 <canvas id="conf"></canvas>
+<button class="mute fixed" id="mute2" aria-label="Activar o silenciar la música" hidden>🔊</button>
 
 <main class="wrap">
   <section class="panel" aria-label="Portada">
@@ -223,8 +226,10 @@ const play = () => {
   setTimeout(() => $("vidt").classList.add("on"), 1500);
 };
 $("yes").onclick = play; $("bit").onclick = play;
+const m = new Audio("media/musica.mp3"); m.loop = true; m.preload = "auto";
 $("mute").onclick = () => { v.muted = !v.muted; $("mute").textContent = v.muted ? "🔇" : "🔊"; };
-$("go").onclick = () => { v.pause(); $("cover").classList.add("gone"); document.body.classList.remove("locked"); scrollTo(0, 0); burst(); };
+$("mute2").onclick = () => { if (m.paused) { m.muted = false; m.play().catch(() => {}); } else m.muted = !m.muted; $("mute2").textContent = m.muted ? "🔇" : "🔊"; };
+$("go").onclick = () => { v.pause(); m.currentTime = 0; m.muted = false; m.play().catch(() => {}); $("mute2").hidden = false; $("mute2").textContent = "🔊"; $("cover").classList.add("gone"); document.body.classList.remove("locked"); scrollTo(0, 0); burst(); };
 }
 </script>
 </body>
